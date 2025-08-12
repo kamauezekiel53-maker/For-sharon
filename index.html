@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Send a Pretty Message</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1350&q=80') no-repeat center center fixed;
+      background-size: cover;
+      text-align: center;
+      color: #fff;
+      backdrop-filter: brightness(0.7);
+    }
+    h1 {
+      margin-top: 50px;
+      font-size: 2em;
+    }
+    input, textarea {
+      padding: 10px;
+      font-size: 1em;
+      border-radius: 10px;
+      border: none;
+      margin-top: 20px;
+      width: 80%;
+      max-width: 400px;
+    }
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-size: 1em;
+      border: none;
+      border-radius: 20px;
+      background: linear-gradient(to right, #00c6ff, #0072ff);
+      color: white;
+      cursor: pointer;
+    }
+    .quote {
+      margin-top: 40px;
+      font-style: italic;
+      font-size: 1.2em;
+      min-height: 60px;
+    }
+    .label {
+      margin-top: 20px;
+      font-weight: bold;
+      font-size: 1.1em;
+    }
+    .hearts {
+      position: fixed;
+      bottom: 10px;
+      width: 100%;
+      font-size: 2em;
+      animation: float 3s infinite ease-in-out;
+    }
+    .countdown {
+      margin-top: 20px;
+      font-size: 1.2em;
+    }
+    .photo {
+      margin-top: 20px;
+      max-width: 90%;
+      border-radius: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <h1>Send a Pretty Message 💖</h1>
+  <input type="text" id="nameInput" placeholder="Enter your name" />
+  <br />
+  <button onclick="generateLink()">Get Shareable Link</button>
+
+  <script>
+    function generateLink() {
+      const name = document.getElementById('nameInput').value.trim();
+      if (!name) return alert("Please enter your name");
+      const url = `${location.origin}/?name=${encodeURIComponent(name)}`;
+      navigator.clipboard.writeText(url);
+      alert("Link copied to clipboard! Share it with someone special.");
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const name = params.get("name");
+
+    if (name) {
+      document.body.innerHTML = `
+        <h1>Hello, ${name} 💫</h1>
+        <img src="https://your-image-url.com/sharon.jpg" alt="Sharon's Photo" class="photo" />
+        <div class="quote" id="quoteBox"></div>
+        <div class="label">Made for you, Sharon 💐</div>
+        <div class="countdown" id="countdownBox"></div>
+        <textarea id="replyBox" placeholder="Write your message to Ezekiel..."></textarea>
+        <br />
+        <button onclick="sendReply()">Send Message</button>
+        <audio autoplay loop>
+          <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mp3">
+        </audio>
+        <div class="hearts">💗 💞 💖 💘 💝</div>
+      `;
+
+      const quotes = [
+        "You light up the world in ways no one else can.",
+        "Every moment with you feels like a beautiful dream.",
+        "Your smile is my favorite sunshine.",
+        "You are the reason ordinary days feel extraordinary.",
+        "In your presence, everything feels just right.",
+        "You make life sweeter just by being in it."
+      ];
+      let index = 0;
+      const quoteBox = document.getElementById("quoteBox");
+      function showQuote() {
+        quoteBox.textContent = `"${quotes[index]}"`;
+        index = (index + 1) % quotes.length;
+      }
+      showQuote();
+      setInterval(showQuote, 4000);
+
+      const countdownBox = document.getElementById("countdownBox");
+      const targetDate = new Date("2025-12-25T00:00:00");
+      function updateCountdown() {
+        const now = new Date();
+        const diff = targetDate - now;
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        countdownBox.textContent = `Countdown to our special day: ${days} days left 💫`;
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 86400000);
+
+      window.sendReply = function () {
+        const message = document.getElementById("replyBox").value.trim();
+        if (!message) return alert("Please write something first!");
+        alert("Message sent to Ezekiel: " + message);
+        document.getElementById("replyBox").value = "";
+      };
+    }
+  </script>
+</body>
+  </html>
